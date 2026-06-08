@@ -1,0 +1,61 @@
+# digiSchool .gitignore
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Configuration
+backend/config/config.php
+backend/config/database.php
+
+# Logs
+backend/logs/
+*.log
+
+# Temporary files
+temp/
+tmp/
+cache/
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Node modules (if used)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Composer
+vendor/
+composer.lock
+
+# Uploads
+uploads/
+public/uploads/
+
+# Database backups
+database/backups/
+*.sql
+
+# OS files
+.DS_Store
+.gitkeep
+
+# PHP
+.php_cs.cache
+.phpunit.result.cache
+
+# Build artifacts
+dist/
+build/
+
+# Any local configuration
+*.local.php

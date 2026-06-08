@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>digiSchool - School Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">digiSchool</h1>
+                <p class="app-version">v1.0.0</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3 class="nav-title">Main</h3>
+                    <ul class="nav-list">
+                        <li><a href="#dashboard" class="nav-link active"><span class="icon">📊</span> Dashboard</a></li>
+                        <li><a href="#profile" class="nav-link"><span class="icon">👤</span> My Profile</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section" id="admin-section" style="display: none;">
+                    <h3 class="nav-title">Administration</h3>
+                    <ul class="nav-list">
+                        <li><a href="#students" class="nav-link"><span class="icon">👨‍🎓</span> Students</a></li>
+                        <li><a href="#staff" class="nav-link"><span class="icon">👨‍🏫</span> Staff</a></li>
+                        <li><a href="#classes" class="nav-link"><span class="icon">🏫</span> Classes</a></li>
+                        <li><a href="#subjects" class="nav-link"><span class="icon">📚</span> Subjects</a></li>
+                        <li><a href="#users" class="nav-link"><span class="icon">🔐</span> Users</a></li>
+                        <li><a href="#settings" class="nav-link"><span class="icon">⚙️</span> Settings</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section" id="teacher-section" style="display: none;">
+                    <h3 class="nav-title">Teaching</h3>
+                    <ul class="nav-list">
+                        <li><a href="#classes" class="nav-link"><span class="icon">🏫</span> Classes</a></li>
+                        <li><a href="#grades" class="nav-link"><span class="icon">📝</span> Grades</a></li>
+                        <li><a href="#attendance" class="nav-link"><span class="icon">📋</span> Attendance</a></li>
+                        <li><a href="#schedule" class="nav-link"><span class="icon">📅</span> Schedule</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section" id="student-section" style="display: none;">
+                    <h3 class="nav-title">Academic</h3>
+                    <ul class="nav-list">
+                        <li><a href="#grades" class="nav-link"><span class="icon">📝</span> Grades</a></li>
+                        <li><a href="#attendance" class="nav-link"><span class="icon">📋</span> Attendance</a></li>
+                        <li><a href="#schedule" class="nav-link"><span class="icon">📅</span> Schedule</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3 class="nav-title">Account</h3>
+                    <ul class="nav-list">
+                        <li><a href="#" id="logout-btn" class="nav-link"><span class="icon">🚪</span> Logout</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">☰</button>
+                    <h2 class="page-title">Dashboard</h2>
+                </div>
+
+                <div class="header-right">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <div class="user-profile">
+                        <img src="../assets/default-avatar.png" alt="User" class="avatar">
+                        <div class="user-info">
+                            <p class="user-name" id="user-name">John Doe</p>
+                            <p class="user-role" id="user-role">Administrator</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content" id="dashboard-section">
+                <!-- KPI Cards -->
+                <div class="kpi-container">
+                    <div class="kpi-card">
+                        <div class="kpi-icon students">👨‍🎓</div>
+                        <div class="kpi-details">
+                            <p class="kpi-label">Total Students</p>
+                            <p class="kpi-value" id="total-students">250</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon staff">👨‍🏫</div>
+                        <div class="kpi-details">
+                            <p class="kpi-label">Total Staff</p>
+                            <p class="kpi-value" id="total-staff">45</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon classes">🏫</div>
+                        <div class="kpi-details">
+                            <p class="kpi-label">Total Classes</p>
+                            <p class="kpi-value" id="total-classes">12</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon attendance">📋</div>
+                        <div class="kpi-details">
+                            <p class="kpi-label">Avg. Attendance</p>
+                            <p class="kpi-value" id="avg-attendance">92%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Charts -->
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <span class="activity-type">🎓</span>
+                                <div class="activity-text">
+                                    <p class="activity-title">New Student Enrolled</p>
+                                    <p class="activity-time">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-type">📝</span>
+                                <div class="activity-text">
+                                    <p class="activity-title">Grades Published</p>
+                                    <p class="activity-time">5 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-type">👤</span>
+                                <div class="activity-text">
+                                    <p class="activity-title">New User Created</p>
+                                    <p class="activity-time">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Attendance Overview</h3>
+                        <div class="chart-placeholder">
+                            <p>Chart will be displayed here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card full-width">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary">➕ Add Student</button>
+                        <button class="btn btn-primary">➕ Add Staff</button>
+                        <button class="btn btn-secondary">📊 View Reports</button>
+                        <button class="btn btn-secondary">⚙️ System Settings</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Login Modal (initially hidden) -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content login-form">
+            <h2>Login to digiSchool</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
